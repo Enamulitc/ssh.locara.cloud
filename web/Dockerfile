@@ -7,6 +7,7 @@ COPY web/package.json web/package.json
 RUN npm ci
 
 COPY web web
+ENV NODE_OPTIONS=--max-old-space-size=4096
 RUN npm run build -w web
 
 FROM nginx:1.27-alpine AS runtime
